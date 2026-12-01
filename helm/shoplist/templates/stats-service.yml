@@ -1,0 +1,12 @@
+# stats-service.yml - a stable address for stats. nginx.conf looks for this name
+apiVersion: v1
+kind: Service
+metadata:
+  name: stats
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector:
+    app: stats
+  ports:
+    - port: 3000
+      targetPort: 3000

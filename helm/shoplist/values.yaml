@@ -1,0 +1,61 @@
+# Same for all three images built at home
+imagePullPolicy: Never
+
+backend:
+  replicas: 1
+  image:
+    repository: shoplist-backend
+    tag: local
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+stats:
+  replicas: 1
+  image:
+    repository: shoplist-stats
+    tag: local
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+frontend:
+  replicas: 1
+  nodePort: 30080
+  image:
+    repository: shoplist-frontend
+    tag: local
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 64Mi
+
+postgres:
+  database: shoplist
+  user: shopuser
+  password: ""        # required: --set postgres.password=...
+  storage: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+
+# Nightly pg_dump of the products (02:00 cluster time, usually UTC)
+backup:
+  enabled: true
+  schedule: "0 2 * * *"
+  storage: 1Gi

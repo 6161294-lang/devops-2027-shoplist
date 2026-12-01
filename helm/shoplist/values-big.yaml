@@ -1,0 +1,6 @@
+# A "big" environment: only what differs from values.yaml
+backend:
+  replicas: 3
+
+stats:
+  replicas: 2

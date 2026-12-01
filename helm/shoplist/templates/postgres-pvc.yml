@@ -1,0 +1,14 @@
+# postgres-pvc.yml - request for persistent storage. Products survive when the pod is deleted
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    helm.sh/resource-policy: keep    # helm uninstall does not delete the products
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.postgres.storage }}
